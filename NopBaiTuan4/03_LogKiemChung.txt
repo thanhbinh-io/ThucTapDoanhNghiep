@@ -1,0 +1,395 @@
+================================================================================
+TỔNG HỢP LOG KIỂM CHỨNG THỰC TẾ – BÀI TẬP 1 (TUẦN 4)
+Dự án: Memos (Module Frontend Authentication – Chuẩn hóa chú thích JSDoc)
+Đối chiếu hai commit:
+  - Commit gốc tái lập (Parent): bff6d3033 (bff6d303394d8fd2578a17cb0489879b45fb7f15)
+  - Commit sau thay đổi (Child): 7347c8d98 (7347c8d98f921bd784883b13ab88055f8ffd838d)
+Lưu ý bảo mật & ẩn danh:
+  - Các đường dẫn thư mục người dùng cục bộ trên máy cá nhân được ẩn danh thành
+    <WORKSPACE_ROOT> và <USER_APP_DATA>.
+  - Không có bất kỳ log giả lập nào; toàn bộ trích xuất từ kết quả thực thi thật
+    còn lưu trong phiên làm việc.
+  - Ghi nhận: Trước lần chỉnh sửa ban đầu [CHƯA CÓ BẰNG CHỨNG LOG GỐC]; toàn bộ
+    log của commit bff6d3033 dưới đây là log thực tế từ bước tái lập đối chứng
+    trên worktree cô lập <WORKSPACE_ROOT>/memos-baseline-bff6d3033.
+================================================================================
+
+
+--------------------------------------------------------------------------------
+PHẦN 1. GIT DIFF --STAT VÀ --NUMSTAT (bff6d3033 -> 7347c8d98)
+--------------------------------------------------------------------------------
+Lệnh thực tế:
+  git -C "<WORKSPACE_ROOT>\memos-auth-jsdoc" diff --name-status 7347c8d98^..7347c8d98
+  git -C "<WORKSPACE_ROOT>\memos-auth-jsdoc" diff --numstat 7347c8d98^..7347c8d98
+  git -C "<WORKSPACE_ROOT>\memos-auth-jsdoc" show --stat --oneline 7347c8d98
+Exit code: 0
+
+Log thực tế:
+M	web/src/components/AuthNotice.tsx
+M	web/src/components/AuthPageLayout.tsx
+M	web/src/components/CredentialFields.tsx
+1	1	web/src/components/AuthNotice.tsx
+2	2	web/src/components/AuthPageLayout.tsx
+1	1	web/src/components/CredentialFields.tsx
+7347c8d98 docs: standardize JSDoc comments in auth UI components
+ web/src/components/AuthNotice.tsx       | 2 +-
+ web/src/components/AuthPageLayout.tsx   | 4 ++--
+ web/src/components/CredentialFields.tsx | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
+
+
+--------------------------------------------------------------------------------
+PHẦN 2. SO SÁNH CHUỖI TOKEN MÃ NGUỒN (@babel/core typescript + jsx parser)
+--------------------------------------------------------------------------------
+2.1. Đối chiếu trực tiếp giữa HEAD cha (bff6d3033) và bản sau sửa (7347c8d98)
+Lệnh thực tế:
+  node "<USER_APP_DATA>\scratch\verify-ts-tokens.mjs"
+Exit code: 0
+
+Log thực tế:
+{"file":"web/src/components/AuthPageLayout.tsx","codeTokensBefore":378,"codeTokensAfter":378,"executableTokensIdentical":true,"changedCommentCount":2,"changedComments":[{"line":16,"type":"CommentBlock"},{"line":26,"type":"CommentBlock"}]}
+{"file":"web/src/components/AuthNotice.tsx","codeTokensBefore":134,"codeTokensAfter":134,"executableTokensIdentical":true,"changedCommentCount":1,"changedComments":[{"line":4,"type":"CommentBlock"}]}
+{"file":"web/src/components/CredentialFields.tsx","codeTokensBefore":455,"codeTokensAfter":455,"executableTokensIdentical":true,"changedCommentCount":1,"changedComments":[{"line":18,"type":"CommentBlock"}]}
+ALL_FILES_100_PERCENT_CODE_TOKEN_IDENTICAL
+
+2.2. Đối chiếu chéo trực tiếp trên đĩa giữa 2 worktree (bff6d3033 vs 7347c8d98)
+Lệnh thực tế:
+  node "<USER_APP_DATA>\scratch\check-remaining-4.mjs"
+Exit code: 0
+
+Log thực tế:
+web/src/components/AuthPageLayout.tsx base: 378 mod: 378 identical: true
+web/src/components/AuthNotice.tsx base: 134 mod: 134 identical: true
+web/src/components/CredentialFields.tsx base: 455 mod: 455 identical: true
+TOTAL_CODE_TOKENS base: 967 mod: 967
+
+
+--------------------------------------------------------------------------------
+PHẦN 3. TYPESCRIPT TYPECHECK (tsc --noEmit --skipLibCheck)
+--------------------------------------------------------------------------------
+[A] Commit gốc tái lập bff6d3033 (<WORKSPACE_ROOT>\memos-baseline-bff6d3033\web)
+Lệnh thực tế:
+  pnpm --dir "<WORKSPACE_ROOT>\memos-baseline-bff6d3033\web" --config.verify-deps-before-run=false exec tsc --noEmit --skipLibCheck
+Exit code: 0
+
+Log thực tế:
+=== [A] TSC: <WORKSPACE_ROOT>\memos-baseline-bff6d3033 ===
+TSC_EXIT=0 | DURATION_MS=5435
+
+[B] Commit sau sửa 7347c8d98 (<WORKSPACE_ROOT>\memos-auth-jsdoc\web)
+Lệnh thực tế:
+  pnpm --dir "<WORKSPACE_ROOT>\memos-auth-jsdoc\web" --config.verify-deps-before-run=false exec tsc --noEmit --skipLibCheck
+Exit code: 0
+
+Log thực tế:
+=== [A] TSC: <WORKSPACE_ROOT>\memos-auth-jsdoc ===
+TSC_EXIT=0 | DURATION_MS=7859
+
+
+--------------------------------------------------------------------------------
+PHẦN 4. BIOME KIỂM TRA 7 FILE AUTHENTICATION & TEST (--line-ending=crlf)
+--------------------------------------------------------------------------------
+[A] Commit gốc tái lập bff6d3033 (<WORKSPACE_ROOT>\memos-baseline-bff6d3033\web)
+Lệnh thực tế:
+  pnpm --dir "<WORKSPACE_ROOT>\memos-baseline-bff6d3033\web" --config.verify-deps-before-run=false exec biome check --line-ending=crlf src/components/AuthPageLayout.tsx src/components/AuthNotice.tsx src/components/CredentialFields.tsx tests/auth-page-layout.test.tsx tests/password-sign-in-form.test.tsx tests/sign-in-page.test.tsx tests/sso-auth-pages.test.tsx
+Exit code: 0
+
+Log thực tế:
+=== [D] BIOME 7 FILES (CRLF): <WORKSPACE_ROOT>\memos-baseline-bff6d3033 ===
+Checked 7 files in 39ms. No fixes applied.
+BIOME7_EXIT=0 | DURATION_MS=3039
+
+[B] Commit sau sửa 7347c8d98 (<WORKSPACE_ROOT>\memos-auth-jsdoc\web)
+Lệnh thực tế:
+  pnpm --dir "<WORKSPACE_ROOT>\memos-auth-jsdoc\web" --config.verify-deps-before-run=false exec biome check --line-ending=crlf src/components/AuthPageLayout.tsx src/components/AuthNotice.tsx src/components/CredentialFields.tsx tests/auth-page-layout.test.tsx tests/password-sign-in-form.test.tsx tests/sign-in-page.test.tsx tests/sso-auth-pages.test.tsx
+Exit code: 0
+
+Log thực tế:
+=== [D] BIOME 7 FILES (CRLF): <WORKSPACE_ROOT>\memos-auth-jsdoc ===
+Checked 7 files in 26ms. No fixes applied.
+BIOME7_EXIT=0 | DURATION_MS=3337
+
+
+--------------------------------------------------------------------------------
+PHẦN 5. LINT MẶC ĐỊNH TOÀN FRONTEND (pnpm lint: tsc + biome check src tests)
+--------------------------------------------------------------------------------
+[A] Commit gốc tái lập bff6d3033 (<WORKSPACE_ROOT>\memos-baseline-bff6d3033\web)
+Lệnh thực tế:
+  pnpm --dir "<WORKSPACE_ROOT>\memos-baseline-bff6d3033\web" --config.verify-deps-before-run=false lint
+Exit code: 1
+
+Log thực tế (phần tổng kết cuối từ lần chạy đối chứng):
+       50 │ + ····act(()·=>·result.current.show(3));
+       51 │ + ····expect(result.current).toMatchObject({·step:·3,·lit:·3·});
+       52 │ + 
+  47 more lines truncated
+  
+The number of diagnostics exceeds the limit allowed. Use --max-diagnostics to increase it.
+Diagnostics not shown: 746.
+Checked 770 files in 1599ms. No fixes applied.
+Found 766 errors.
+check ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  × Some errors were emitted while running checks.
+
+Log JSON đầy đủ (--reporter=json --max-diagnostics=2000) trên bff6d3033:
+  Lệnh: pnpm --dir "<WORKSPACE_ROOT>\memos-baseline-bff6d3033\web" --config.verify-deps-before-run=false exec biome check --reporter=json --max-diagnostics=2000 src tests
+  Exit code: 1
+  Summary JSON thực tế:
+  {"changed":0,"unchanged":770,"matches":0,"duration":237567000,"errors":766,"warnings":0,"infos":0,"skipped":0,"suggestedFixesSkipped":0,"diagnosticsNotPrinted":0,"scannerDuration":4259200}
+
+[B] Commit sau sửa 7347c8d98 (<WORKSPACE_ROOT>\memos-auth-jsdoc\web)
+Lệnh thực tế:
+  pnpm --dir "<WORKSPACE_ROOT>\memos-auth-jsdoc\web" --config.verify-deps-before-run=false lint
+Exit code: 1
+
+Log thực tế (trích đoạn đầu & đoạn tổng kết cuối từ log gốc task-197):
+$ tsc --noEmit --skipLibCheck && biome check src tests
+src\App.tsx format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+     1    │ - import·{·DirectionProvider·}·from·"@base-ui/react/direction-provider";␍
+     2    │ - import·{·useEffect·}·from·"react";␍
+     3    │ - import·{·Outlet,·ScrollRestoration·}·from·"react-router-dom";␍
+...
+The number of diagnostics exceeds the limit allowed. Use --max-diagnostics to increase it.
+Diagnostics not shown: 746.
+Checked 770 files in 3s. No fixes applied.
+Found 766 errors.
+check ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Some errors were emitted while running checks.
+  
+ELIFECYCLE  Command failed with exit code 1.
+
+Log JSON đầy đủ (--reporter=json --max-diagnostics=2000) trên 7347c8d98:
+  Lệnh: pnpm --dir "<WORKSPACE_ROOT>\memos-auth-jsdoc\web" --config.verify-deps-before-run=false exec biome check --reporter=json --max-diagnostics=2000 src tests
+  Exit code: 1
+  Summary JSON thực tế:
+  {"changed":0,"unchanged":770,"matches":0,"duration":246050700,"errors":766,"warnings":0,"infos":0,"skipped":0,"suggestedFixesSkipped":0,"diagnosticsNotPrinted":0,"scannerDuration":6600700}
+
+
+--------------------------------------------------------------------------------
+PHẦN 6. BIOME TOÀN FRONTEND VỚI --line-ending=crlf (biome check --line-ending=crlf src tests)
+--------------------------------------------------------------------------------
+[A] Commit gốc tái lập bff6d3033 (<WORKSPACE_ROOT>\memos-baseline-bff6d3033\web)
+Lệnh thực tế:
+  pnpm --dir "<WORKSPACE_ROOT>\memos-baseline-bff6d3033\web" --config.verify-deps-before-run=false exec biome check --reporter=json --max-diagnostics=2000 --line-ending=crlf src tests
+Exit code: 1
+
+Log JSON thực tế (nguyên văn 100%):
+{"summary":{"changed":0,"unchanged":770,"matches":0,"duration":239165500,"errors":1,"warnings":0,"infos":0,"skipped":0,"suggestedFixesSkipped":0,"diagnosticsNotPrinted":0,"scannerDuration":4117700},"diagnostics":[{"severity":"error","message":"Formatter would have printed the following content:","category":"format","location":{"path":"src\\components\\MemoEditor\\view\\useSearchMatchHighlight.ts","start":{"line":0,"column":0},"end":{"line":0,"column":0}},"advices":[]}],"command":"check"}
+
+[B] Commit sau sửa 7347c8d98 (<WORKSPACE_ROOT>\memos-auth-jsdoc\web)
+Lệnh thực tế:
+  pnpm --dir "<WORKSPACE_ROOT>\memos-auth-jsdoc\web" --config.verify-deps-before-run=false exec biome check --line-ending=crlf src tests
+Exit code: 1
+
+Log CLI thực tế (trích từ steps/203/output.txt):
+src\components\MemoEditor\view\useSearchMatchHighlight.ts format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+      1     │ - import·{·type·RefObject,·useEffect·}·from·"react";
+      2     │ - import·{·findSearchMatches,·prepareSearchTerms·}·from·"@/utils/search-match";
+...
+          1 │ + import·{·type·RefObject,·useEffect·}·from·"react";␍
+          2 │ + import·{·findSearchMatches,·prepareSearchTerms·}·from·"@/utils/search-match";␍
+...
+Checked 770 files in 1154ms. No fixes applied.
+Found 1 error.
+check ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Some errors were emitted while running checks.
+
+Log JSON thực tế (--reporter=json --max-diagnostics=2000) trên 7347c8d98:
+  Summary: {"changed":0,"unchanged":770,"matches":0,"duration":236922300,"errors":1,"warnings":0,"infos":0,"skipped":0,"suggestedFixesSkipped":0,"diagnosticsNotPrinted":0,"scannerDuration":6587000}
+  Kết quả đối chiếu tự động E & F (analyze-biome-json.mjs):
+  - Chế độ mặc định LF: commonCount=766, addedInModCount=0, removedInModCount=0, exactKeyOrderMatch=true
+  - Chế độ CRLF: commonCount=1, addedInModCount=0, removedInModCount=0, exactKeyOrderMatch=true, targetFilesInBase=[], targetFilesInMod=[]
+
+
+--------------------------------------------------------------------------------
+PHẦN 7. VITEST AUTHENTICATION (11 BỘ TEST XÁC THỰC)
+--------------------------------------------------------------------------------
+[A] Commit gốc tái lập bff6d3033 (<WORKSPACE_ROOT>\memos-baseline-bff6d3033\web)
+Lệnh thực tế:
+  pnpm --dir "<WORKSPACE_ROOT>\memos-baseline-bff6d3033\web" --config.verify-deps-before-run=false exec vitest run tests/auth-page-layout.test.tsx tests/password-sign-in-form.test.tsx tests/sign-in-page.test.tsx tests/sso-auth-pages.test.tsx tests/sso-callback.test.tsx tests/auth-context-initialization.test.tsx tests/auth-redirect.test.ts tests/redirect-safety.test.ts tests/oauth.test.ts tests/sso.test.ts tests/router-config.test.tsx
+Exit code: 0
+
+Log thực tế (từ task-260.log):
+=== [B] VITEST 11 AUTH FILES: <WORKSPACE_ROOT>\memos-baseline-bff6d3033 ===
+
+ RUN  v5.1.2 <WORKSPACE_ROOT>/memos-baseline-bff6d3033/web
+
+ ✓ tests/oauth.test.ts (2 tests) 53ms
+ ✓ tests/redirect-safety.test.ts (14 tests) 39ms
+ ✓ tests/sso.test.ts (3 tests) 121ms
+ ✓ tests/auth-redirect.test.ts (7 tests) 431ms
+ ✓ tests/auth-context-initialization.test.tsx (15 tests) 1277ms
+   ✓ AuthProvider initialization (15)
+     ✓ resets full readiness while post-sign-in settings are pending 542ms
+ ✓ tests/sign-in-page.test.tsx (2 tests) 218ms
+ ✓ tests/auth-page-layout.test.tsx (5 tests) 439ms
+stderr | tests/sso-callback.test.tsx > SSO callback recovery > does not trust the return path when cancellation state does not match
+OAuth state mismatch - possible CSRF attack
+
+stderr | tests/sso-callback.test.tsx > SSO callback recovery > retains the destination after the sign-in RPC fails without retrying
+Error: Provider unavailable
+    at <WORKSPACE_ROOT>/memos-baseline-bff6d3033/web/tests/sso-callback.test.tsx:62:40
+
+ ✓ tests/sso-callback.test.tsx (5 tests) 578ms
+   ✓ SSO callback recovery (5)
+     ✓ offers manual recovery after cancellation while retaining the validated destination 356ms
+ ✓ tests/password-sign-in-form.test.tsx (6 tests) 1305ms
+   ✓ <PasswordSignInForm> (6)
+     ✓ shows rejected credentials in the form and clears them on edit 430ms
+     ✓ keeps the login label and focus while signing in and initializing the session 409ms
+stderr | tests/sso-auth-pages.test.tsx > automatic SSO auth pages > returns to manual controls after initiation fails without automatically retrying
+Error: Storage unavailable
+    at <WORKSPACE_ROOT>/memos-baseline-bff6d3033/web/tests/sso-auth-pages.test.tsx:204:52
+
+ ✓ tests/sso-auth-pages.test.tsx (18 tests) 1616ms
+   ✓ automatic SSO auth pages (18)
+     ✓ starts once on /auth and replaces the entry with a bypass preserving the destination 528ms
+     ✓ starts once on /auth/signup and replaces the entry with a bypass preserving the destination 368ms
+     ✓ keeps provider names visible while loading only the selected provider and preventing duplicate attempts 349ms
+ ✓ tests/router-config.test.tsx (14 tests) 30ms
+
+ Test Files  11 passed (11)
+      Tests  91 passed (91)
+   Start at  13:50:52
+   Duration  27.11s (environment 42%, import 31%, setup 17%, transform 7%, tests 3%)
+
+VITEST_EXIT=0 | WALL_MS=31279
+
+[B] Commit sau sửa 7347c8d98 (<WORKSPACE_ROOT>\memos-auth-jsdoc\web)
+Lệnh thực tế:
+  pnpm --dir "<WORKSPACE_ROOT>\memos-auth-jsdoc\web" --config.verify-deps-before-run=false exec vitest run tests/auth-page-layout.test.tsx tests/password-sign-in-form.test.tsx tests/sign-in-page.test.tsx tests/sso-auth-pages.test.tsx tests/sso-callback.test.tsx tests/auth-context-initialization.test.tsx tests/auth-redirect.test.ts tests/redirect-safety.test.ts tests/oauth.test.ts tests/sso.test.ts tests/router-config.test.tsx
+Exit code: 0
+
+Log thực tế (từ task-260.log):
+=== [B] VITEST 11 AUTH FILES: <WORKSPACE_ROOT>\memos-auth-jsdoc ===
+
+ RUN  v5.1.2 <WORKSPACE_ROOT>/memos-auth-jsdoc/web
+
+ ✓ tests/oauth.test.ts (2 tests) 137ms
+ ✓ tests/redirect-safety.test.ts (14 tests) 57ms
+ ✓ tests/sso.test.ts (3 tests) 73ms
+ ✓ tests/auth-redirect.test.ts (7 tests) 371ms
+ ✓ tests/auth-context-initialization.test.tsx (15 tests) 1237ms
+   ✓ AuthProvider initialization (15)
+     ✓ resets full readiness while post-sign-in settings are pending 562ms
+ ✓ tests/sign-in-page.test.tsx (2 tests) 406ms
+   ✓ <SignIn> (2)
+     ✓ waits for identity providers before choosing the sign-in method 353ms
+ ✓ tests/auth-page-layout.test.tsx (5 tests) 669ms
+stderr | tests/sso-callback.test.tsx > SSO callback recovery > does not trust the return path when cancellation state does not match
+OAuth state mismatch - possible CSRF attack
+
+stderr | tests/sso-callback.test.tsx > SSO callback recovery > retains the destination after the sign-in RPC fails without retrying
+Error: Provider unavailable
+    at <WORKSPACE_ROOT>/memos-auth-jsdoc/web/tests/sso-callback.test.tsx:62:40
+
+ ✓ tests/sso-callback.test.tsx (5 tests) 748ms
+   ✓ SSO callback recovery (5)
+     ✓ offers manual recovery after cancellation while retaining the validated destination 543ms
+ ✓ tests/password-sign-in-form.test.tsx (6 tests) 1772ms
+   ✓ <PasswordSignInForm> (6)
+     ✓ does not prefill seeded demo credentials 405ms
+     ✓ shows rejected credentials in the form and clears them on edit 662ms
+     ✓ keeps the login label and focus while signing in and initializing the session 433ms
+stderr | tests/sso-auth-pages.test.tsx > automatic SSO auth pages > returns to manual controls after initiation fails without automatically retrying
+Error: Storage unavailable
+    at <WORKSPACE_ROOT>/memos-auth-jsdoc/web/tests/sso-auth-pages.test.tsx:204:52
+
+ ✓ tests/sso-auth-pages.test.tsx (18 tests) 1784ms
+   ✓ automatic SSO auth pages (18)
+     ✓ starts once on /auth and replaces the entry with a bypass preserving the destination 625ms
+     ✓ starts once on /auth/signup and replaces the entry with a bypass preserving the destination 404ms
+     ✓ keeps provider names visible while loading only the selected provider and preventing duplicate attempts 338ms
+ ✓ tests/router-config.test.tsx (14 tests) 30ms
+
+ Test Files  11 passed (11)
+      Tests  91 passed (91)
+   Start at  13:51:23
+   Duration  24.92s (environment 45%, import 32%, setup 17%, tests 4%, transform 2%)
+
+VITEST_EXIT=0 | WALL_MS=28829
+
+
+--------------------------------------------------------------------------------
+PHẦN 8. FRONTEND PRODUCTION BUILD (pnpm build / vite build)
+--------------------------------------------------------------------------------
+[A] Commit gốc tái lập bff6d3033 (<WORKSPACE_ROOT>\memos-baseline-bff6d3033\web)
+Lệnh thực tế:
+  pnpm --dir "<WORKSPACE_ROOT>\memos-baseline-bff6d3033\web" --config.verify-deps-before-run=false build
+Exit code: 0
+
+Log thực tế (phần đầu & phần cuối từ steps/264/output.txt):
+=== [C] PRODUCTION BUILD: <WORKSPACE_ROOT>\memos-baseline-bff6d3033 ===
+$ vite build
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 4402 modules transformed.
+rendering chunks...
+[plugin memos-service-worker] service worker e9e827e8c29f: 144 files precached, 3.94 MiB
+computing gzip size...
+dist/index.html                                           3.72 kB │ gzip:   1.05 kB
+...
+dist/assets/MemoView-NyGhVg5m.js                        245.55 kB │ gzip:  54.47 kB
+dist/assets/katex-BYLiqMcl.js                           259.38 kB │ gzip:  77.78 kB
+dist/assets/AuthContext-Bwoq2XzK.js                     285.92 kB │ gzip:  91.15 kB
+dist/assets/dist-_07QGLX3.js                            875.87 kB │ gzip: 296.57 kB
+dist/assets/positron-BtT4CM7y.js                      1,058.94 kB │ gzip: 292.37 kB
+dist/assets/index-BbPxE96i.js                         1,330.68 kB │ gzip: 428.16 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[INEFFECTIVE_DYNAMIC_IMPORT] src/pages/NotFound.tsx is dynamically imported by src/router/index.tsx but also statically imported by src/router/SpaceRoute.tsx, dynamic import will not move module into another chunk.
+
+✓ built in 25.40s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 24.4s of this 25.4s build (96%).
+The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+  - plugin @rolldown/plugin-babel transform (94%, 23.7s, 455 calls)
+BUILD_EXIT=0 | WALL_MS=29814
+
+[B] Commit sau sửa 7347c8d98 (<WORKSPACE_ROOT>\memos-auth-jsdoc\web)
+Lệnh thực tế:
+  pnpm --dir "<WORKSPACE_ROOT>\memos-auth-jsdoc\web" --config.verify-deps-before-run=false build
+Exit code: 0
+
+Log thực tế (phần đầu & phần cuối từ steps/264/output.txt):
+=== [C] PRODUCTION BUILD: <WORKSPACE_ROOT>\memos-auth-jsdoc ===
+$ vite build
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 4402 modules transformed.
+rendering chunks...
+[plugin memos-service-worker] service worker e9e827e8c29f: 144 files precached, 3.94 MiB
+computing gzip size...
+dist/index.html                                           3.72 kB │ gzip:   1.05 kB
+...
+dist/assets/MemoView-NyGhVg5m.js                        245.55 kB │ gzip:  54.47 kB
+dist/assets/katex-BYLiqMcl.js                           259.38 kB │ gzip:  77.78 kB
+dist/assets/AuthContext-Bwoq2XzK.js                     285.92 kB │ gzip:  91.15 kB
+dist/assets/dist-_07QGLX3.js                            875.87 kB │ gzip: 296.57 kB
+dist/assets/positron-BtT4CM7y.js                      1,058.94 kB │ gzip: 292.37 kB
+dist/assets/index-BbPxE96i.js                         1,330.68 kB │ gzip: 428.16 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[INEFFECTIVE_DYNAMIC_IMPORT] src/pages/NotFound.tsx is dynamically imported by src/router/index.tsx but also statically imported by src/router/SpaceRoute.tsx, dynamic import will not move module into another chunk.
+
+✓ built in 29.27s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 27.2s of this 29.1s build (93%).
+The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+  - plugin @rolldown/plugin-babel transform (86%, 24.9s, 455 calls)
+  - plugin vite:worker load (6%, 1.6s, 1 call)
+BUILD_EXIT=0 | WALL_MS=31247

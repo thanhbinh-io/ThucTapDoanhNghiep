@@ -1,0 +1,48 @@
+diff --git a/web/src/components/AuthNotice.tsx b/web/src/components/AuthNotice.tsx
+index a3b0dc907..6c2015764 100644
+--- a/web/src/components/AuthNotice.tsx
++++ b/web/src/components/AuthNotice.tsx
+@@ -1,7 +1,7 @@
+ import { CircleAlertIcon, InfoIcon } from "lucide-react";
+ import { cn } from "@/lib/utils";
+ 
+-// A line inside the card that the visitor should read before acting: why a form failed, or why they landed here.
++/** A line inside the card that the visitor should read before acting: why a form failed, or why they landed here. */
+ const AuthNotice = ({ tone = "info", children, className }: { tone?: "info" | "error"; children: React.ReactNode; className?: string }) => {
+   const Icon = tone === "error" ? CircleAlertIcon : InfoIcon;
+   return (
+diff --git a/web/src/components/AuthPageLayout.tsx b/web/src/components/AuthPageLayout.tsx
+index 8dbe78f8f..9443c7262 100644
+--- a/web/src/components/AuthPageLayout.tsx
++++ b/web/src/components/AuthPageLayout.tsx
+@@ -13,7 +13,7 @@ interface Props {
+   children: React.ReactNode;
+ }
+ 
+-// "Don't have an account yet? Sign up" style prompt for hopping between auth pages.
++/** "Don't have an account yet? Sign up" style prompt for hopping between auth pages. */
+ export const AuthLinkPrompt = ({ prompt, to, label }: { prompt: string; to: string; label: string }) => (
+   <p className="mt-5 text-center mu-caption text-mu-text-secondary">
+     {prompt}{" "}
+@@ -23,7 +23,7 @@ export const AuthLinkPrompt = ({ prompt, to, label }: { prompt: string; to: stri
+   </p>
+ );
+ 
+-// The way back from a page reached off the sign-in path, such as administrator sign-in or a failed SSO return.
++/** The way back from a page reached off the sign-in path, such as administrator sign-in or a failed SSO return. */
+ export const AuthBackLink = ({ to = ROUTES.AUTH }: { to?: string }) => {
+   const t = useTranslate();
+   return (
+diff --git a/web/src/components/CredentialFields.tsx b/web/src/components/CredentialFields.tsx
+index 3745b017a..166905b93 100644
+--- a/web/src/components/CredentialFields.tsx
++++ b/web/src/components/CredentialFields.tsx
+@@ -15,7 +15,7 @@ interface Props {
+   onPasswordChange: (password: string) => void;
+ }
+ 
+-// Username + password field pair shared by the sign-in and sign-up forms.
++/** Username + password field pair shared by the sign-in and sign-up forms. */
+ const CredentialFields = ({
+   idPrefix,
+   username,
